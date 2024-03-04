@@ -81,57 +81,6 @@ vault::cred
 vault::list
 
 
-#### token
-This module deals with the Windows tokens (who does not really like elevating to NT AUTHORITY\ SYSTEM).
-
-#### event
-This module deals with the Windows Event logs (to clear footprints after compromise).
-
-#### ts
-This module deals with the Terminal Services. It can be an altern­ative for getting clear-text passwords.
-
-#### process
-This module deals with Windows processes. It can also be used for process injection and parent process spoofing.
-
-#### service
-This module can interact with Windows services plus installing the mimika­tzsvc service.
-
-#### net
-some functi­ona­lities in this module are similar to the Windows net commands. Enumerating sessions and servers configured with different types of Kerberos delegations is also included.
-
-#### misc
-This module is kind of a catch-all for commands that don’t quite fit elsewhere. The most well known commands in this module are MISC::­AddSID, MISC::­MemSSP, and MISC::­Skeleton.
-
-
-
-
-### CRYPTO
-
-
-#### providers
-This command list all providers: CryptoAPI, then CNG if available (NT 6).
-
-#### stores
-This command lists logical store in a system store.
-
-#### sc
-This command lists smartc­ard­/token reader(s) on, or deported to, the system. When the CSP is available, it tries to list keys on the smartcard.
-
-#### scauth
-This command creates a client certificate for smartcard authentication, signed by a Certificate Authority
-
-#### certificates
-This command lists certificates and properties of theirs keys. It can export certificates too.
-
-#### keys
-This command lists keys, by provider. It can export keys too.
-
-#### capi
-This patch modify a CryptoAPI function, in the mimikatz process, in order to make unexportable keys, exportable (no specifig right other than access to the private key is needed) This is only useful when the keys provider is one of: Microsoft Base Crypto­graphic Provider v1.0, Microsoft Enhanced Crypto­graphic Provider v1.0, Microsoft Enhanced RSA and AES Crypto­graphic Provider, Microsoft RSA SChannel Crypto­graphic Provider, Microsoft Strong Crypto­graphic Provider
-
-#### cng
-This patch modify KeyIso service, in LSASS process, in order to make unexpo­rtable keys, export­able. This is only useful when the keys provider is Microsoft Software Key Storage Provider (you do not need to patch CNG for other provid­ers).
-
 
 # DDoS tools 
 
