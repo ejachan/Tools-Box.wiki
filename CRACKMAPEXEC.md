@@ -13,11 +13,21 @@ crackmapexec --help
 cracmapexec smb --help
 Connexions & Spraying 
 # Target format
+```
 crackmapexec smb ms.evilcorp.org
+```
+```
 crackmapexec smb 192.168.1.0 192.168.0.2
+```
+```
 crackmapexec smb 192.168.1.0-28 10.0.0.1-67
+```
+```
 crackmapexec smb 192.168.1.0/24
+```
+```
 crackmapexec smb targets.txt
+```
 # Null session
 crackmapexec smb 192.168.10.1 -u "" up ""
 # Connect to target using local account
