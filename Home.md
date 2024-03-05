@@ -382,65 +382,119 @@ nmap -p80 -script http-sql-injection scanme.nmap.org
 
 ### Firewall / IDS Evasion and Spoofing
 
-
-nmap 192.168.1.1 -f  Requested scan (including ping scans) use tiny fragmented IP packets. Harder for packet filters
-
-nmap 192.168.1.1 -mtu 32  Set your own offset size
-
-nmap -D 192.168.1.101,192.168.1.102,192.168.1.103,192.168.1.23 192.168.1.1  Send scans from spoofed IPs
-
-nmap -D decoy-ip1,decoy-ip2,your-own-ip,decoy-ip3,decoy-ip4 remote-host-ip  Above example explained
-
-nmap -S www.microsoft.com www.facebook.com  Scan Facebook from Microsoft (-e eth0 -Pn may be required)
-
-nmap -g 53 192.168.1.1  Use given source port number
-
-nmap -proxies http://192.168.1.1:8080, http://192.168.1.2:8080 192.168.1.1  Relay connections through HTTP/SOCKS4 proxies
-
-nmap -data-length 200 192.168.1.1 Appends random data to sent packets
-
+Requested scan (including ping scans) use tiny fragmented IP packets. Harder for packet filters
+```
+nmap 192.168.1.1 -f  
+```
+Set your own offset size
+```
+nmap 192.168.1.1 -mtu 32  
+```
+Send scans from spoofed IPs
+```
+nmap -D 192.168.1.101,192.168.1.102,192.168.1.103,192.168.1.23 192.168.1.1  
+```
+Above example explained
+```
+nmap -D decoy-ip1,decoy-ip2,your-own-ip,decoy-ip3,decoy-ip4 remote-host-ip  
+```
+Scan Facebook from Microsoft (-e eth0 -Pn may be required)
+```
+nmap -S www.microsoft.com www.facebook.com  
+```
+Use given source port number
+```
+nmap -g 53 192.168.1.1  
+```
+Relay connections through HTTP/SOCKS4 proxies
+```
+nmap -proxies http://192.168.1.1:8080, http://192.168.1.2:8080 192.168.1.1  
+```
+Appends random data to sent packets
+```
+nmap -data-length 200 192.168.1.1 
+```
 ### Output
 
-nmap 192.168.1.1 -oN normal.file  Normal output to the file normal.file
-
-nmap 192.168.1.1 -oX xml.file  XML output to the file xml.file
-
-nmap 192.168.1.1 -oG grep.file  Grepable output to the file grep.file
-
-nmap 192.168.1.1 -oA results  Output in the three major formats at once
-
-nmap 192.168.1.1 -oG -  Grepable output to screen. -oN -, -oX - also usable
-
-nmap 192.168.1.1 -oN file.file -append-output  Append a scan to a previous scan file
-
-nmap 192.168.1.1 -v  Increase the verbosity level (use -vv or more for greater effect)
-
-nmap 192.168.1.1 -d  Increase debugging level (use -dd or more for greater effect)
-
-nmap 192.168.1.1 -reason  Display the reason a port is in a particular state, same output as -vv
-
-nmap 192.168.1.1 -open  Only show open (or possibly open) ports
-
-nmap 192.168.1.1 -T4 -packet-trace  Show all packets sent and received
-
-nmap -iflist  Shows the host interfaces and routes
-
-nmap -resume results.file  Resume a scan
+Normal output to the file normal.file
+```
+nmap 192.168.1.1 -oN normal.file  
+```
+XML output to the file xml.file
+```
+nmap 192.168.1.1 -oX xml.file  
+```
+Grepable output to the file grep.file
+```
+nmap 192.168.1.1 -oG grep.file  
+```
+Output in the three major formats at once
+```
+nmap 192.168.1.1 -oA results  
+```
+Grepable output to screen. -oN -, -oX - also usable
+```
+nmap 192.168.1.1 -oG -  
+```
+Append a scan to a previous scan file
+```
+nmap 192.168.1.1 -oN file.file -append-output  
+```
+Increase the verbosity level (use -vv or more for greater effect)
+```
+nmap 192.168.1.1 -v  
+```
+Increase debugging level (use -dd or more for greater effect)
+```
+nmap 192.168.1.1 -d  
+```
+Display the reason a port is in a particular state, same output as -vv
+```
+nmap 192.168.1.1 -reason  
+```
+Only show open (or possibly open) ports
+```
+nmap 192.168.1.1 -open  
+```
+Show all packets sent and received
+```
+nmap 192.168.1.1 -T4 -packet-trace  
+```
+Shows the host interfaces and routes
+```
+nmap -iflist  
+```
+Resume a scan
+```
+nmap -resume results.file  
+```
 
 ### Helpful Nmap Output examples
 
-
-nmap -p80 -sV -oG - -open 192.168.1.1/24 \| grep open | Scan for web servers and grep to show which IPs are running web servers
-
-nmap -iR 10 -n -oX out.xml \| grep "Nmap" \| cut -d " " -f5 > live-hosts.txt | Generate a list of the IPs of live hosts
-
-nmap -iR 10 -n -oX out2.xml \| grep "Nmap" \| cut -d " " -f5 >> live-hosts.txt | Append IP to the list of live hosts
-
-ndiff scanl.xml scan2.xml | Compare output from nmap using the ndif
-
-xsltproc nmap.xml -o nmap.html | Convert nmap xml files to html files
-
-grep " open " results.nmap \| sed -r ‘s/ +/ /g’ \| sort \| uniq -c \| sort -rn \| less | Reverse sorted list of how often ports turn up
+Scan for web servers and grep to show which IPs are running web servers
+```
+nmap -p80 -sV -oG - -open 192.168.1.1/24 \| grep open 
+```
+Generate a list of the IPs of live hosts
+```
+nmap -iR 10 -n -oX out.xml \| grep "Nmap" \| cut -d " " -f5 > live-hosts.txt 
+```
+Append IP to the list of live hosts
+```
+nmap -iR 10 -n -oX out2.xml \| grep "Nmap" \| cut -d " " -f5 >> live-hosts.txt 
+```
+Compare output from nmap using the ndif
+```
+ndiff scanl.xml scan2.xml 
+```
+Convert nmap xml files to html files
+```
+xsltproc nmap.xml -o nmap.html 
+```
+Reverse sorted list of how often ports turn up
+```
+grep " open " results.nmap \| sed -r ‘s/ +/ /g’ \| sort \| uniq -c \| sort -rn \| less 
+```
 
 ### Miscellaneous Nmap Flags
 
@@ -450,17 +504,26 @@ grep " open " results.nmap \| sed -r ‘s/ +/ /g’ \| sort \| uniq -c \| sort -
 
 ### Other Useful Nmap Commands
 
-
-nmap -iR 10 -PS22-25,80,113,1050,35000 -v -sn | Discovery only on ports x, no port scan
-
-nmap 192.168.1.1-1/24 -PR -sn -vv | Arp discovery only on local network, no port scan
-
-nmap -iR 10 -sn -traceroute | Traceroute to random targets, no port scan
-
-nmap 192.168.1.1-50 -sL -dns-server 192.168.1.1 | Query the Internal DNS for hosts, list targets only
-
-nmap 192.168.1.1 --packet-trace | Show the details of the packets that are sent and received during a scan and capture the traffic.
-
+Discovery only on ports x, no port scan
+```
+nmap -iR 10 -PS22-25,80,113,1050,35000 -v -sn 
+```
+Arp discovery only on local network, no port scan
+```
+nmap 192.168.1.1-1/24 -PR -sn -vv 
+```
+Traceroute to random targets, no port scan
+```
+nmap -iR 10 -sn -traceroute 
+```
+Query the Internal DNS for hosts, list targets only
+```
+nmap 192.168.1.1-50 -sL -dns-server 192.168.1.1  
+```
+Show the details of the packets that are sent and received during a scan and capture the traffic.
+```
+nmap 192.168.1.1 --packet-trace
+```
 
 
 # WIFI HACKING
