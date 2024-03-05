@@ -320,19 +320,34 @@ nmap 192.168.1.1 -T5
 
 ### NSE Scripts
 
-nmap 192.168.1.1 -sC  Scan with default NSE scripts. Considered useful for discovery and safe
-
-nmap 192.168.1.1 -script default  Scan with default NSE scripts. Considered useful for discovery and safe
-
-nmap 192.168.1.1 -script=banner  Scan with a single script. Example banner
-
-nmap 192.168.1.1 -script=http*  Scan with a wildcard. Example http
-
-nmap 192.168.1.1 -script=http,banner  Scan with two scripts. Example http and banner
-
-nmap 192.168.1.1 -script "not intrusive"  Scan default, but remove intrusive scripts
-
-nmap -script snmp-sysdescr -script-args snmpcommunity=admin 192.168.1.1  NSE script with arguments
+Scan with default NSE scripts. Considered useful for discovery and safe
+```
+nmap 192.168.1.1 -sC  
+```
+Scan with default NSE scripts. Considered useful for discovery and safe
+```
+nmap 192.168.1.1 -script default  
+```
+Scan with a single script. Example banner
+```
+nmap 192.168.1.1 -script=banner  
+```
+Scan with a wildcard. Example http
+```
+nmap 192.168.1.1 -script=http*  
+```
+Scan with two scripts. Example http and banner
+```
+nmap 192.168.1.1 -script=http,banner  
+```
+Scan default, but remove intrusive scripts
+```
+nmap 192.168.1.1 -script "not intrusive"  
+```
+NSE script with arguments
+```
+nmap -script snmp-sysdescr -script-args snmpcommunity=admin 192.168.1.1  
+```
 
 ### Useful NSE Script Examples
 
