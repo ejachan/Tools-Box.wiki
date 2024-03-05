@@ -531,48 +531,76 @@ nmap 192.168.1.1 --packet-trace
 3. ## Aircrack 
 
 ### Linux Basics
-
-**pwd** Specifies your current directory
-
-**ls** List contents of the current directory
-
-**rm *words.txt*** removes the file words.txt
-
-**rm -r *folder*** Recursively removes the directory folder
-
-**ctrl+c** End a program
-
-**ifconfig** List network interfaces
-
-**man *application*** Opens the help manual for the specified application
-
+Specifies your current directory
+```
+pwd 
+```
+List contents of the current directory
+```
+ls 
+```
+removes the file words.txt
+```
+rm words.txt 
+```
+Recursively removes the directory folder
+```
+rm -r folder
+```
+End a program
+```
+ctrl+c
+```
+List network interfaces
+```
+ifconfig
+```
+Opens the help manual for the specified application
+```
+man application
+```
 
 ### airmon-ng
-
-**airmon-ng** Show current interfaces
-
-**airmong-ng start *wlan#*** Start monitoring on the specified interface
-
-**airmong-ng start *wlan#*** Stop monitoring on the specified interface
-
+ShowShow current interfaces
+```
+airmon-ng  
+```
+Start monitoring on the specified interface
+```
+airmong-ng start wlan# 
+```
+Stop monitoring on the specified interface
+```
+airmong-ng start wlan# 
+```
 ### airodump-ng
-
-**airodump-ng <options> <mon#>**
-
-**airodump-ng -w *prac* mon0** Start a collecton called prac on mon0
-
-**airodump-ng --channel *8* mon0** Start a collecton on channel *8* using mon0
-
-**airodump-ng --output­format *pcap* mon0** Start a collection, outputting to a .pcap file using mon0
-
+```
+airodump-ng <options> <mon#>
+```
+Start a collecton called prac on mon0
+```
+airodump-ng -w prac mon0 
+```
+Start a collecton on channel *8* using mon0
+```
+airodump-ng --channel 8 mon0 
+```
+Start a collection, outputting to a .pcap file using mon0
+```
+airodump-ng --output­format pcap mon0 
+```
  Available formats are: pcap, ivs, csv, csv, gps, kismet and/or netxml
- 
-**airodump-ng --bssid ##:##:­##:­##:­##:## mon0** Starts collecting on BSSID ##:##:­##:­##:­##:## using mon0
-
-**airodump-ng --essid Redback mon0** Starts collecting on ESSID Redback using mon0
-
-**airodump-ng -a mon0** Starts collecting on mon0 while excluding unasso­ciated clients
-
+```
+airodump-ng --bssid ##:##:­##:­##:­##:## mon0 Starts collecting on BSSID ##:##:­##:­##:­##:## using mon0
+```
+Starts collecting on ESSID Redback using mon0
+```
+airodump-ng --essid Redback mon0 
+```
+Starts collecting on mon0 while excluding unasso­ciated clients
+```
+airodump-ng -a mon0 
+```
 ### aircrack-ng
 
 ```
