@@ -255,33 +255,54 @@ Enables OS detection, version detection, script scanning, and traceroute
 ```
 nmap 192.168.1.1 -A  
 ```
-```
+
 ### OS Detection
-
-nmap 192.168.1.1 -O  Remote OS detection using TCP/IP stack fingerprinting
-
-nmap 192.168.1.1 -O -osscan-limit  If at least one open and one closed TCP port are not found it will not try OS detection against host
-
-nmap 192.168.1.1 -O -osscan-guess  Makes Nmap guess more aggressively
-
-nmap 192.168.1.1 -O -max-os-tries 1  Set the maximum number x of OS detection tries against a target
-
-nmap 192.168.1.1 -A  Enables OS detection, version detection, script scanning, and traceroute
-
+Remote OS detection using TCP/IP stack fingerprinting
+```
+nmap 192.168.1.1 -O  
+```
+If at least one open and one closed TCP port are not found it will not try OS detection against host
+```
+nmap 192.168.1.1 -O -osscan-limit  
+```
+Makes Nmap guess more aggressively
+```
+nmap 192.168.1.1 -O -osscan-guess  
+```
+Set the maximum number x of OS detection tries against a target
+```
+nmap 192.168.1.1 -O -max-os-tries 1  
+```
+Enables OS detection, version detection, script scanning, and traceroute
+```
+nmap 192.168.1.1 -A  
+```
 ### Timing and Performance
 
-
-nmap 192.168.1.1 -T0  Paranoid (0) Intrusion Detection System evasion
-
-nmap 192.168.1.1 -T1  Sneaky (1) Intrusion Detection System evasion
-
-nmap 192.168.1.1 -T2  Polite (2) slows down the scan to use less bandwidth and use less target machine resources
-
-nmap 192.168.1.1 -T3  Normal (3) which is default speed
-
-nmap 192.168.1.1 -T4 Aggressive (4) speeds scans; assumes you are on a reasonably fast and reliable network
-
-nmap 192.168.1.1 -T5  Insane (5) speeds scan; assumes you are on an extraordinarily fast network
+Paranoid (0) Intrusion Detection System evasion
+```
+nmap 192.168.1.1 -T0  
+```
+Sneaky (1) Intrusion Detection System evasion
+```
+nmap 192.168.1.1 -T1  
+```
+Polite (2) slows down the scan to use less bandwidth and use less target machine resources
+```
+nmap 192.168.1.1 -T2  
+```
+Normal (3) which is default speed
+```
+nmap 192.168.1.1 -T3  
+```
+Aggressive (4) speeds scans; assumes you are on a reasonably fast and reliable network
+```
+nmap 192.168.1.1 -T4 
+```
+Insane (5) speeds scan; assumes you are on an extraordinarily fast network
+```
+nmap 192.168.1.1 -T5  
+```
 
 ### Timing and Performance Switches
 
