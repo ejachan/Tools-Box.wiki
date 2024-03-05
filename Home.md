@@ -351,24 +351,34 @@ nmap -script snmp-sysdescr -script-args snmpcommunity=admin 192.168.1.1
 
 ### Useful NSE Script Examples
 
+http site map generator
 ```
-nmap -Pn -script=http-sitemap-generator scanme.nmap.org  http site map generator
+nmap -Pn -script=http-sitemap-generator scanme.nmap.org  
 ```
+Fast search for random web servers
 ```
-nmap -n -Pn -p 80 -open -sV -vvv -script banner,http-title -iR 1000  Fast search for random web servers
+nmap -n -Pn -p 80 -open -sV -vvv -script banner,http-title -iR 1000  
 ```
+Brute forces DNS hostnames guessing subdomains
 ```
-nmap -Pn -script=dns-brute domain.com  Brute forces DNS hostnames guessing subdomains
+nmap -Pn -script=dns-brute domain.com  
 ```
+Safe SMB scripts to run
 ```
-nmap -n -Pn -vv -O -sV -script smb-enum*,smb-ls,smb-mbenum,smb-os-discovery,smb-s*,smb-vuln*,smbv2* -vv 192.168.1.1  Safe SMB scripts to run
+nmap -n -Pn -vv -O -sV -script smb-enum*,smb-ls,smb-mbenum,smb-os-discovery,smb-s*,smb-vuln*,smbv2* -vv 192.168.1.1  
 ```
+Whois query
 ```
-nmap -script whois* domain.com  Whois query
+nmap -script whois* domain.com  
 ```
-nmap -p80 -script http-unsafe-output-escaping scanme.nmap.org  Detect cross site scripting vulnerabilities
-
-nmap -p80 -script http-sql-injection scanme.nmap.org  Check for SQL injections
+Detect cross site scripting vulnerabilities
+```
+nmap -p80 -script http-unsafe-output-escaping scanme.nmap.org  
+```
+Check for SQL injections
+```
+nmap -p80 -script http-sql-injection scanme.nmap.org 
+```
 
 ### Firewall / IDS Evasion and Spoofing
 
