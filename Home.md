@@ -137,7 +137,7 @@ nmap 192.168.1.1-1/24 -PR  ARP discovery on local network
 
 nmap 192.168.1.1 -n  Never do DNS resolution
 
-###Port Specification
+### Port Specification
 
 nmap 192.168.1.1 -p 21  Port scan for port x
 
@@ -158,7 +158,7 @@ nmap 192.168.1.1 -p-65535  Leaving off initial port in range makes the scan star
 nmap 192.168.1.1 -p0-  Leaving off end port in rangemakes the scan go through to port 65535
 
 
-###Service and Version Detection
+### Service and Version Detection
 
 nmap 192.168.1.1 -sV  Attempts to determine the version of the service running on port
 
@@ -170,7 +170,7 @@ nmap 192.168.1.1 -sV -version-all  Enable intensity level 9. Higher possibility 
 
 nmap 192.168.1.1 -A  Enables OS detection, version detection, script scanning, and traceroute
 
-###OS Detection
+### OS Detection
 
 nmap 192.168.1.1 -O  Remote OS detection using TCP/IP stack fingerprinting
 
@@ -182,7 +182,7 @@ nmap 192.168.1.1 -O -max-os-tries 1  Set the maximum number x of OS detection tr
 
 nmap 192.168.1.1 -A  Enables OS detection, version detection, script scanning, and traceroute
 
-###Timing and Performance
+### Timing and Performance
 
 
 nmap 192.168.1.1 -T0  Paranoid (0) Intrusion Detection System evasion
@@ -197,7 +197,7 @@ nmap 192.168.1.1 -T4 Aggressive (4) speeds scans; assumes you are on a reasonabl
 
 nmap 192.168.1.1 -T5  Insane (5) speeds scan; assumes you are on an extraordinarily fast network
 
-###Timing and Performance Switches
+### Timing and Performance Switches
 
 -min-rtt-timeout/max-rtt-timeout/initial-rtt-timeout <time> | 1s; 4m; 2h | Specifies probe round trip time
 
@@ -211,7 +211,7 @@ nmap 192.168.1.1 -T5  Insane (5) speeds scan; assumes you are on an extraordinar
 
 -max-rate <number> | 100 | Send packets no faster than <number> per second
 
-###NSE Scripts
+### NSE Scripts
 
 nmap 192.168.1.1 -sC  Scan with default NSE scripts. Considered useful for discovery and safe
 
@@ -227,7 +227,7 @@ nmap 192.168.1.1 -script "not intrusive"  Scan default, but remove intrusive scr
 
 nmap -script snmp-sysdescr -script-args snmpcommunity=admin 192.168.1.1  NSE script with arguments
 
-###Useful NSE Script Examples
+### Useful NSE Script Examples
 
 
 nmap -Pn -script=http-sitemap-generator scanme.nmap.org  http site map generator
@@ -244,7 +244,7 @@ nmap -p80 -script http-unsafe-output-escaping scanme.nmap.org  Detect cross site
 
 nmap -p80 -script http-sql-injection scanme.nmap.org  Check for SQL injections
 
-###Firewall / IDS Evasion and Spoofing
+### Firewall / IDS Evasion and Spoofing
 
 
 nmap 192.168.1.1 -f  Requested scan (including ping scans) use tiny fragmented IP packets. Harder for packet filters
@@ -263,8 +263,7 @@ nmap -proxies http://192.168.1.1:8080, http://192.168.1.2:8080 192.168.1.1  Rela
 
 nmap -data-length 200 192.168.1.1 Appends random data to sent packets
 
-###Output
-
+### Output
 
 nmap 192.168.1.1 -oN normal.file  Normal output to the file normal.file
 
@@ -292,7 +291,7 @@ nmap -iflist  Shows the host interfaces and routes
 
 nmap -resume results.file  Resume a scan
 
-###Helpful Nmap Output examples
+### Helpful Nmap Output examples
 
 
 nmap -p80 -sV -oG - -open 192.168.1.1/24 \| grep open | Scan for web servers and grep to show which IPs are running web servers
