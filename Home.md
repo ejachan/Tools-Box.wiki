@@ -395,6 +395,8 @@ nmap 192.168.1.1 --packet-trace | Show the details of the packets that are sent 
 -A	nmap 192.168.1.1 -A	Enables OS detection, version detection, script scanning, and traceroute
 
 
+## FRAMEWORK
+
 ### Metasploit Cheat Sheet
 
 <p align="center">
