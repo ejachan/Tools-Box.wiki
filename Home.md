@@ -377,22 +377,22 @@ nmap 192.168.1.1 --packet-trace | Show the details of the packets that are sent 
 ### aircrack-ng
 
 ```
-**aircrack-ng <op­tio­ns> <.c­ap/.ivs file>**
+aircrack-ng <op­tio­ns> <.c­ap/.ivs file>
 ```
 
 Attemtps to crack the WEP encryption on prac.cap :
 ```
-**aircrack-ng prac.cap** 
+aircrack-ng prac.cap
 ```
 
 Attemtps to crack the WEP encryption on prac.cap and saves it to password.txt :
 ```
-**aircrack-ng -l passwo­rd.txt prac.cap** 
+aircrack-ng -l passwo­rd.txt prac.cap
 ```
 
 Attemtps to crack the WPA encryption on prac.cap using the darkc0de.lst dictionary :
 ```
-**aircrack-ng -w darkc0­de.lst prac.cap** 
+aircrack-ng -w darkc0­de.lst prac.cap
 ```
 
 
