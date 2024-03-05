@@ -88,54 +88,111 @@ vault::list
 
 ### Host discovery and identification
 
-nmap 192.168.1.1   Scan a single IP
 
-nmap 192.168.1.1 192.168.2.1  Scan specific IPs
+Scan a single IP :
+nmap 192.168.1.1   
 
-nmap 192.168.1.1-254  Scan a range
+Scan specific IPs :
+```
+nmap 192.168.1.1 192.168.2.1  
+```
 
-nmap scanme.nmap.org  Scan a domain
+Scan a range :
+```
+nmap 192.168.1.1-254  
+```
 
-nmap 192.168.1.0/24  Scan using CIDR notation
+Scan a domain :
+```
+nmap scanme.nmap.org  
+```
 
-nmap -iL targets.txt  Scan targets from a file
+Scan using CIDR notation :
+```
+nmap 192.168.1.0/24  
+```
 
--iR  nmap -iR 100  Scan 100 random hosts
+Scan targets from a file : 
+```
+nmap -iL targets.txt  
+```
 
--exclude  nmap -exclude 192.168.1.1  Exclude listed hosts
+Scan 100 random hosts :
+```
+nmap -iR 100  
+```
 
+Exclude listed hosts : 
+```
+nmap -exclude 192.168.1.1
+```
 
 ### Nmap Scan Techniques
 
--sS  nmap 192.168.1.1 -sS  TCP SYN port scan (Default)
+port scan (Default) : 
+```
+nmap 192.168.1.1 -sS  TCP SYN 
+``` 
 
-nmap 192.168.1.1 -sT   TCP connect port scan (Default without root privilege)
+TCP connect port scan (Default without root privilege) :
+```
+nmap 192.168.1.1 -sT   
+```
 
-nmap 192.168.1.1 -sU   UDP port scan
+UDP port scan : 
+```
+nmap 192.168.1.1 -sU   
+```
 
-nmap 192.168.1.1 -sA   TCP ACK port scan
+TCP ACK port scan : 
+```
+nmap 192.168.1.1 -sA   
+```
 
-nmap 192.168.1.1 -sW   TCP Window port scan
+TCP Window port scan : 
+```
+nmap 192.168.1.1 -sW   
+```
 
-nmap 192.168.1.1 -sM   TCP Maimon port scan
+TCP Maimon port scan : 
+```
+nmap 192.168.1.1 -sM   
+```
 
 ### Host Discovery
 
-nmap 192.168.1.1-3 -sL  No Scan. List targets only
-
-nmap 192.168.1.1/24 -sn  Disable port scanning. Host discovery only.
-
-nmap 192.168.1.1-5 -Pn  Disable host discovery. Port scan only.
-
-nmap 192.168.1.1-5 -PS22-25,80  TCP SYN discovery on port x.Port 80 by default
-
-nmap 192.168.1.1-5 -PA22-25,80  TCP ACK discovery on port x.Port 80 by default
-
-nmap 192.168.1.1-5 -PU53  UDP discovery on port x.Port 40125 by default
-
-nmap 192.168.1.1-1/24 -PR  ARP discovery on local network
-
-nmap 192.168.1.1 -n  Never do DNS resolution
+No Scan. List targets only
+```
+nmap 192.168.1.1-3 -sL  
+```
+Disable port scanning. Host discovery only.
+```
+nmap 192.168.1.1/24 -sn  
+```
+Disable host discovery. Port scan only.
+```
+nmap 192.168.1.1-5 -Pn  
+```
+TCP SYN discovery on port x.Port 80 by default
+```
+nmap 192.168.1.1-5 -PS22-25,80  
+```
+TCP ACK discovery on port x.Port 80 by default
+```
+nmap 192.168.1.1-5 -PA22-25,80  
+```
+UDP discovery on port x.Port 40125 by default
+```
+nmap 192.168.1.1-5 -PU53  
+```
+ARP discovery on local network
+```
+nmap 192.168.1.1-1/24 -PR  
+```
+Never do DNS resolution :
+```
+nmap 192.168.1.1 -n  
+```
 
 ### Port Specification
 
