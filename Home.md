@@ -196,37 +196,66 @@ nmap 192.168.1.1 -n
 
 ### Port Specification
 
-nmap 192.168.1.1 -p 21  Port scan for port x
-
-nmap 192.168.1.1 -p 21-100  Port range
-
-nmap 192.168.1.1 -p U:53,T:21-25,80  Port scan multiple TCP and UDP ports
-
-nmap 192.168.1.1 -p-  Port scan all ports
-
-nmap 192.168.1.1 -p http,https  Port scan from service name
-
-nmap 192.168.1.1 -F  Fast port scan (100 ports)
-
-nmap 192.168.1.1 -top-ports 2000  Port scan the top x ports
-
-nmap 192.168.1.1 -p-65535  Leaving off initial port in range makes the scan start at port 1
-
-nmap 192.168.1.1 -p0-  Leaving off end port in rangemakes the scan go through to port 65535
-
+Port scan for port x
+```
+nmap 192.168.1.1 -p 21  
+```
+Port range
+```
+nmap 192.168.1.1 -p 21-100  
+```
+Port scan multiple TCP and UDP ports
+```
+nmap 192.168.1.1 -p U:53,T:21-25,80  
+```
+Port scan all ports
+```
+nmap 192.168.1.1 -p-  
+```
+Port scan from service name
+```
+nmap 192.168.1.1 -p http,https  
+```
+Fast port scan (100 ports)
+```
+nmap 192.168.1.1 -F  
+```
+Port scan the top x ports
+```
+nmap 192.168.1.1 -top-ports 2000  
+```
+Leaving off initial port in range makes the scan start at port 1
+```
+nmap 192.168.1.1 -p-65535  
+```
+Leaving off end port in rangemakes the scan go through to port 65535
+```
+nmap 192.168.1.1 -p0-  
+```
 
 ### Service and Version Detection
 
-nmap 192.168.1.1 -sV  Attempts to determine the version of the service running on port
-
-nmap 192.168.1.1 -sV -version-intensity 8   Intensity level 0 to 9. Higher number increases possibility of correctness
-
-nmap 192.168.1.1 -sV -version-light  Enable light mode. Lower possibility of correctness. Faster
-
-nmap 192.168.1.1 -sV -version-all  Enable intensity level 9. Higher possibility of correctness. Slower
-
-nmap 192.168.1.1 -A  Enables OS detection, version detection, script scanning, and traceroute
-
+Attempts to determine the version of the service running on port
+```
+nmap 192.168.1.1 -sV  
+```
+Intensity level 0 to 9. Higher number increases possibility of correctness
+```
+nmap 192.168.1.1 -sV -version-intensity 8   
+```
+Enable light mode. Lower possibility of correctness. Faster
+```
+nmap 192.168.1.1 -sV -version-light  
+```
+Enable intensity level 9. Higher possibility of correctness. Slower
+```
+nmap 192.168.1.1 -sV -version-all  
+```
+Enables OS detection, version detection, script scanning, and traceroute
+```
+nmap 192.168.1.1 -A  
+```
+```
 ### OS Detection
 
 nmap 192.168.1.1 -O  Remote OS detection using TCP/IP stack fingerprinting
