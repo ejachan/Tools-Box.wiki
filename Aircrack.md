@@ -1,6 +1,6 @@
-## Aircrack 
+# Aircrack 
 
-### Linux Basics
+## Linux Basics
 Specifies your current directory
 ```
 pwd 
@@ -30,7 +30,7 @@ Opens the help manual for the specified application
 man application
 ```
 
-### airmon-ng
+## airmon-ng
 ShowShow current interfaces
 ```
 airmon-ng  
@@ -43,7 +43,7 @@ Stop monitoring on the specified interface
 ```
 airmong-ng start wlan# 
 ```
-### airodump-ng
+## airodump-ng
 ```
 airodump-ng <options> <mon#>
 ```
@@ -71,7 +71,7 @@ Starts collecting on mon0 while excluding unasso­ciated clients
 ```
 airodump-ng -a mon0 
 ```
-### aircrack-ng
+## aircrack-ng
 
 ```
 aircrack-ng <op­tio­ns> <.c­ap/.ivs file>
@@ -93,7 +93,7 @@ aircrack-ng -w darkc0­de.lst prac.cap
 ```
 
 
-### airdecap-ng
+## airdecap-ng
 
 
 
